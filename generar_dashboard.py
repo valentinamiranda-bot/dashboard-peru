@@ -381,8 +381,8 @@ def generar_dashboard_html():
                     <tr>
                         <th class="p-3 text-left">Mall</th>
                         <th class="p-3">Total</th>
-                        <th class="p-3 text-orange-600">Pendientes</th>
-                        <th class="p-3 text-yellow-600">En Proceso</th>
+                        <th class="p-3 text-yellow-600">Pendientes</th>
+                        <th class="p-3 text-orange-600">En Proceso</th>
                         <th class="p-3 text-purple-600">Revisión</th>
                         <th class="p-3 text-green-600">Finalizadas</th>
                         <th class="p-3 text-red-600">Canceladas</th>
