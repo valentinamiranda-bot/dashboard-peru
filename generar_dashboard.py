@@ -451,10 +451,27 @@ def generar_dashboard_html():
         function fmt(num) {{ return num.toLocaleString('es-CL'); }}
 
         function extractMallName(path) {{
-            if(!path) return "MALLPLAZA BIO BIO";
-            const match = path.match(/MALLPLAZA\\s[^/]+/);
-            return match ? match[0].trim() : "MALLPLAZA BIO BIO";
-        }}
+                    if (!path) return "MALLPLAZA NQS";
+                    
+                    // 1. Normalizamos a mayúsculas
+                    let text = String(path).toUpperCase();
+                    
+                    // 2. Dividimos toda la ruta usando el slash "/"
+                    let segments = text.split("/");
+                    
+                    // 3. Recorremos cada parte de la ruta
+                    for (let i = 0; i < segments.length; i++) {{
+                        let seg = segments[i].trim();
+                        
+                        // Buscamos que empiece con "MALLPLAZA " seguido de una letra o número.
+                        // Esto descarta automáticamente cosas como "MALLPLAZA (MP)" porque empieza con paréntesis.
+                        if (/^MALLPLAZA\s+[A-Z0-9]/.test(seg)) {{
+                            return seg;
+                        }}
+                    }}
+                    
+                    return "MALLPLAZA NQS";
+                }}
 
         function extractMonthYear(dateString) {{
             if(!dateString) return "Sin Fecha";
