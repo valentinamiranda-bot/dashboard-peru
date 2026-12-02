@@ -102,8 +102,7 @@ def descargar_por_lotes(url, token, params_extra=None):
         
         # Si después de 3 intentos el lote falló, se detiene todo para no entrar en un bucle infinito
         if not exito_lote:
-            print(f"\n❌ Se detuvo la descarga en {len(registros)} registros tras fallar {max_reintentos} veces seguidas.")
-            break
+         raise RuntimeError(f"❌ Descarga incompleta: se detuvo en {len(registros)} registros tras fallar {max_reintentos} veces seguidas.")
 
     return registros
 
@@ -114,6 +113,11 @@ def descargar_archivos_crudos(token):
         df_ordenes = pd.DataFrame(reg_ordenes)
         df_ordenes.to_excel(EXCEL_MAIN, index=False)
         print(f"✅ Órdenes guardadas en: {EXCEL_MAIN}")
+
+    if not reg_ordenes:
+        raise RuntimeError("❌ No se descargaron órdenes de trabajo desde Fracttal.")
+        df_ordenes = pd.DataFrame(reg_ordenes)
+        df_ordenes.to_excel(EXCEL_MAIN, index=False)
     
     print("\n🚀 [Tareas Pendientes] Descargando histórico completo...")
     params_tareas = {"since": "2000-01-01T00:00:00Z", "until": "2030-12-31T23:59:59Z"}
@@ -122,6 +126,11 @@ def descargar_archivos_crudos(token):
         df_tareas = pd.DataFrame(reg_tareas)
         df_tareas.to_excel(EXCEL_PENDING, index=False)
         print(f"✅ Tareas guardadas en: {EXCEL_PENDING}")
+
+    if not reg_tareas:
+        raise RuntimeError("❌ No se descargaron tareas pendientes desde Fracttal.")
+        df_tareas = pd.DataFrame(reg_tareas)
+        df_tareas.to_excel(EXCEL_MAIN, index=False)
 
 # ==========================================
 # 3. PROCESAMIENTO DE DATOS Y GENERACIÓN HTML
@@ -969,4 +978,4 @@ if __name__ == "__main__":
         generar_dashboard_html()
         print("\n🎉 Proceso finalizado. Revisa la carpeta del script para ver tu 'dashboard.html'.")
     else:
-        print("\n❌ El script se detuvo porque no se pudo obtener el token.")
+        raise RuntimeError("❌ El script se detuvo porque no se pudo obtener el token.")
