@@ -29,6 +29,15 @@ jobs:
           FRACTTAL_CLIENT_SECRET: ${{ secrets.FRACTTAL_CLIENT_SECRET }}
         run: python generar_dashboard.py
 
+      - name: Guardar Excel crudos para revisión
+        uses: actions/upload-artifact@v4
+        with:
+          name: datos-crudos-fracttal
+          path: |
+            Ordenes_Listas_Dashboard.xlsx
+            Tareas_Pendientes_Dashboard.xlsx
+          retention-days: 7
+
       - name: Publicar cambios
         run: |
           git config --global user.name "GitHub Actions"
