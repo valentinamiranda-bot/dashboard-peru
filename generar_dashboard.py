@@ -576,7 +576,7 @@ def generar_dashboard_html():
             populateCheckboxes('mallFilter', malls, 'Todos los Malls');
             populateCheckboxes('typeFilter', types, 'Todos los Tipos', false, 'PREVENTIVO');
             populateCheckboxes('espFilter', esps, 'Todas las Especialidades');
-            populateCheckboxes('dateFilter', dates, 'Todas las Fechas', true, '2026-11');
+            populateCheckboxes('dateFilter', dates, 'Todas las Fechas', true, '2026-12');
         }}
 
         function renderMatrix() {{
