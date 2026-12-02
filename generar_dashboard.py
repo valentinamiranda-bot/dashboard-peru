@@ -848,8 +848,8 @@ def generar_dashboard_html():
                     <tr class="hover:bg-blue-50 border-b border-gray-100 transition-colors">
                         <td class="p-3 text-left font-semibold text-gray-700">${{idx + 1}}. ${{r.mall}}</td>
                         <td class="p-3 font-medium">${{fmt(r.total)}}</td>
-                        <td class="p-3 text-orange-600">${{fmt(r.pendientes)}}</td>
-                        <td class="p-3 text-yellow-600">${{fmt(r.proceso)}}</td>
+                        <td class="p-3 text-yellow-600">${{fmt(r.pendientes)}}</td>
+                        <td class="p-3 text-orange-600">${{fmt(r.proceso)}}</td>
                         <td class="p-3 text-purple-600">${{fmt(r.revision)}}</td>
                         <td class="p-3 text-green-600 font-bold">${{fmt(r.finalizadas)}}</td>
                         <td class="p-3 text-red-600">${{fmt(r.canceladas)}}</td>
