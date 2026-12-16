@@ -146,7 +146,7 @@ def generar_dashboard_html():
     df_tareas = pd.read_excel(EXCEL_PENDING)
 
     cols_ot = ['id_status_work_order', 'tasks_log_task_type_main', 'parent_description', 
-               'date_maintenance', 'tasks_log_types_2_description', 'tasks_log_task_type_2_description',
+               'cal_date_maintenance', 'tasks_log_types_2_description', 'tasks_log_task_type_2_description',
                'tasks_log_types_description', 'id_status_work_order_task', 'user_assigned', 'id_work_orders_tasks']
     
     cols_tareas = ['id', 'parent_description', 'tasks_types_main_description', 'tasks_types_description', 
@@ -520,7 +520,7 @@ def generar_dashboard_html():
         const dataOTs = rawOTs.map(ot => ({{
             mall: extractMallName(ot.parent_description),
             tipo: ot.tasks_log_task_type_main || "Sin Tipo",
-            mes_ano: extractMonthYear(ot.date_maintenance),
+            mes_ano: extractMonthYear(ot.cal_date_maintenance),
             estado_ot: parseInt(ot.id_status_work_order) || 0,
             estado_tarea: parseInt(ot.id_status_work_order_task) || 0,
             especialidad: getFieldVal(ot.tasks_log_types_2_description, ot.tasks_log_task_type_2_description, "Sin Clasificación"),
